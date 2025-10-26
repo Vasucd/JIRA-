@@ -1,0 +1,46 @@
+{
+  "key": "KAFKA-1234",
+  "id": "12345678",
+  "self": "https://issues.apache.org/jira/rest/api/2/issue/12345678",
+  "summary": "Producer hangs when broker is down",
+  "description": "When the broker goes down, the Kafka producer hangs indefinitely instead of throwing an exception or timing out. This causes the application to become unresponsive.\n\nSteps to reproduce:\n1. Start Kafka broker\n2. Send messages via producer\n3. Stop Kafka broker\n4. Try to send more messages\n\nExpected: Producer should timeout or throw exception\nActual: Producer hangs indefinitely",
+  "status": "Resolved",
+  "priority": "Major",
+  "issuetype": "Bug",
+  "resolution": "Fixed",
+  "assignee": "John Doe",
+  "reporter": "Jane Smith",
+  "created": "2023-01-15T10:30:00.000+0000",
+  "updated": "2023-02-20T15:45:00.000+0000",
+  "resolutiondate": "2023-02-20T15:45:00.000+0000",
+  "labels": ["producer", "reliability", "timeout"],
+  "components": ["producer", "core"],
+  "versions": ["2.8.0"],
+  "fixVersions": ["2.8.1", "3.0.0"],
+  "comments": [
+    {
+      "id": "123456",
+      "author": "John Doe",
+      "body": "I can reproduce this issue. Looking into the producer timeout configuration.",
+      "created": "2023-01-16T09:00:00.000+0000",
+      "updated": "2023-01-16T09:00:00.000+0000"
+    },
+    {
+      "id": "123457",
+      "author": "Alice Johnson",
+      "body": "This is related to the request.timeout.ms configuration. When set to MAX_VALUE, the producer waits indefinitely.",
+      "created": "2023-01-18T14:30:00.000+0000",
+      "updated": "2023-01-18T14:30:00.000+0000"
+    },
+    {
+      "id": "123458",
+      "author": "John Doe",
+      "body": "Fixed by setting a reasonable default timeout and improving error handling. PR submitted.",
+      "created": "2023-02-15T11:20:00.000+0000",
+      "updated": "2023-02-15T11:20:00.000+0000"
+    }
+  ],
+  "comment_count": 3,
+  "scraped_at": "2024-10-25T10:30:00.123456"
+}
+
